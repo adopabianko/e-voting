@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pemasangan • DKM Al Abror</title>
+<style>
+  body{font:16px/1.6 system-ui,sans-serif;background:#faf9f2;color:#143e34;margin:0}
+  main{max-width:740px;margin:auto;padding:28px 5vw 60px}
+  h1,h2{font-family:Georgia,serif;line-height:1.2}
+  h1{font-size:34px}
+  h2{margin-top:32px}
+  a{color:#08604c;font-weight:bold}
+  button{background:#085742;color:white;font:inherit;font-weight:650;cursor:pointer;padding:10px 16px;border:none;border-radius:10px;margin:4px 0}
+  button:disabled{opacity:.5;cursor:wait}
+  #preview,#rehearse,#practice{background:#daeade;color:#084e3d}
+  label{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:white;margin-bottom:6px;padding:12px;border-radius:12px}
+  label b{flex:1;min-width:140px}
+  input{max-width:100%}
+  img{width:62px;height:78px;object-fit:contain;object-position:center bottom;background:#075352;border-radius:10px}
+  li+li{margin-top:8px}
+  #status{color:#834d0e}
+  textarea{width:100%;height:120px}
+</style>
+<main>
+  <h1>Pemilihan Ketua DKM Al Abror</h1>
+  <p>Panduan panitia untuk periode 2027–2031. Buka halaman ini di komputer untuk menyiapkan tablet.</p>
+  <h2>Perbarui aplikasi ke EMAS-05</h2>
+  <p>Untuk mengaktifkan panel, buka <b>Setelan proyek → Properti skrip</b> di Apps Script. Tambahkan <b>KODE_PANITIA</b> dengan kata sandi panjang dan unik. Pertahankan <b>SHEET_ID</b>. Pemilih tidak memerlukan kode.</p>
+  <p>Untuk proyek yang sudah berjalan, pilih <b>Salin kode aplikasi</b> tanpa mengunggah foto. Ganti seluruh isi Code.gs di proyek yang sama. Simpan, lalu pilih <b>Deploy → Manage deployments → Edit → New version → Deploy</b>. Buka URL Web app yang aktif dan periksa tulisan <b>Versi EMAS-05</b> di menu Cara Memilih.</p>
+  <h2>1. Periksa potret calon</h2>
+  <p>Foto bawaan sudah mencakup latar krem dan bingkai emas. Pilih <b>Coba simulasi</b> untuk melihat tampilan surat suara.</p>
+  <p>Jika mengganti foto, gunakan tiga potret persegi yang sudah memiliki latar seragam, sekitar 600 × 600 piksel dan maksimal 300 KB per foto.</p>
+  <label><img hidden alt=""><b>01 · M Arfan Dady</b><input type="file" accept="image/jpeg,image/png,image/webp"></label>
+  <label><img hidden alt=""><b>02 · Ahmad Husen</b><input type="file" accept="image/jpeg,image/png,image/webp"></label>
+  <label><img hidden alt=""><b>03 · Anis Alamsyah</b><input type="file" accept="image/jpeg,image/png,image/webp"></label>
+  <p id="status" role="status"></p>
+  <button id="preview">Coba simulasi</button>
+  <button id="rehearse">Simulasi pengumuman</button>
+  <button id="practice">Simulasi panel panitia</button>
+  <button id="copy">Salin kode aplikasi</button>
+  <textarea hidden readonly aria-label="Kode aplikasi"></textarea>
+  <h2>2. Hubungkan Google Sheets untuk pemasangan pertama</h2>
+  <ol>
+    <li>Buka <a href="SHEET_URL" target="_blank" rel="noopener">spreadsheet panitia</a>. Untuk latihan, buat salinan melalui <b>File → Buat salinan</b> dan lakukan pemasangan pada salinan itu.</li>
+    <li>Pilih <b>Ekstensi → Apps Script</b>. Ganti seluruh isi <b>Code.gs</b> dengan kode dari tombol di atas. Simpan.</li>
+    <li>Di daftar fungsi, pilih <b>siapkan_</b>, lalu klik <b>Jalankan</b>. Berikan izin setelah memeriksa akun dan akses. Pastikan log menampilkan <b>Rekap terhubung</b>. Tahap ini menyimpan ID spreadsheet di proyek.</li>
+    <li>Jika menggunakan proyek terpisah, buka <b>Setelan proyek → Properti skrip</b> dan simpan <b>SHEET_ID</b> dengan nilai di antara <b>/d/</b> dan <b>/edit</b> pada URL spreadsheet tujuan. Jalankan <b>cekKoneksi_</b> dari editor untuk memeriksa tanpa mengirim suara.</li>
+    <li>Pilih <b>Deploy → New deployment → Web app</b>. Gunakan <b>Execute as Me</b> dan <b>Who has access Only myself</b> untuk tablet bersama yang sudah masuk ke akun panitia. Klik <b>Deploy</b>.</li>
+    <li>Buka alamat aplikasi yang berakhiran <b>/exec</b> pada tablet panitia. Batasi tablet ke halaman ini agar pemilih tidak bisa membuka akun atau melihat rekap.</li>
+  </ol>
+  <h2>3. Atur giliran pemilih</h2>
+  <p>Ubah <b>Rekap!B4</b> menjadi <b>BUKA</b>. Cocokkan kehadiran secara terpisah. Aplikasi tidak memeriksa identitas dan tidak mencegah orang yang sama mengambil giliran baru. Tunggu ucapan terima kasih sebelum menyerahkan tablet ke orang berikutnya.</p>
+  <p>Jika koneksi terputus, gunakan tombol kirim ulang di layar yang sama. Jangan mulai giliran baru sampai status kiriman jelas. Setelah semua suara masuk, atur kembali ke <b>TUTUP</b> dan cocokkan total suara di D4 dengan jumlah pemilih.</p>
+  <h2>4. Umumkan hasil di monitor</h2>
+  <p>Tambahkan <b>?halaman=pengumuman</b> setelah <b>/exec</b> pada URL aplikasi yang sudah diperbarui. Halaman ini terpisah dari surat suara dan mengikuti pengaturan akses deployment. Gunakan akun panitia dan batasi akses ke <b>Only myself</b>.</p>
+  <p>Uji volume pengeras suara melalui <b>Simulasi pengumuman</b>. Efek suara aktif secara bawaan. Tekan ikon pengeras suara di kanan atas untuk mematikan atau mengaktifkannya. Tepuk tangan hanya terdengar jika ada satu pemenang.</p>
+  <p>Buka halaman di monitor. Setelah status <b>TUTUP</b> dan jumlah suara dikonfirmasi, tekan <b>Mulai Pengumuman</b>. Pastikan rekap tetap tertutup sampai hasil tampil. Jika terjadi seri, layar menampilkan semua calon dengan suara tertinggi. Tombol <b>Kembali ke awal</b> hanya mengembalikan tampilan.</p>
+  <h2>5. Jika hasil seri</h2>
+  <p>Buka URL aplikasi yang berakhir dengan <b>/exec?halaman=panitia</b> di perangkat panitia. Masuk dengan kode panitia. Setelah semua kiriman selesai, pilih <b>Tutup Pemilihan</b> atau ubah Rekap!B4 ke TUTUP dan tekan ikon perbarui data di panel.</p>
+  <p>Periksa total dan nama yang seri. Tekan <b>Mulai Putaran Kedua</b> lalu <b>Lanjutkan</b>. Aplikasi membuat tab Pengaturan dan Arsip Putaran 1, mencocokkan salinan suara, lalu mengosongkan data aktif dan langsung membuka putaran berikutnya. Jangan mengubah spreadsheet saat proses berjalan.</p>
+  <p>Pastikan total di monitor sudah nol. Muat ulang tablet dan halaman pengumuman untuk langsung melihat nomor putaran dan calon yang lolos. Semua pemilih yang berhak dapat memilih kembali. Jika seri lagi, ulangi langkah yang sama. Setelah selesai, pilih <b>Kunci panel</b>.</p>
+</main>
+<script>
+  const base = /* BASE */;
+  const server = /* SERVER */;
+  const inputs = Array.from(document.querySelectorAll('input'));
+  const originals = JSON.parse(base.match(/const photos = (\[.*?\]);/)[1]);
+  const statusLine = document.querySelector('#status');
+  const preview = document.querySelector('#preview');
+  const rehearse = document.querySelector('#rehearse');
+  const practice = document.querySelector('#practice');
+  const copy = document.querySelector('#copy');
+  const area = document.querySelector('textarea');
+  let html = base;
+  let version = 0;
+
+  function readImage(file) {
+    if (!file) return '';
+    if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 300000) {
+      throw Error('Gunakan JPG, PNG, atau WebP dengan ukuran maksimal 300 KB.');
+    }
+    return new Promise((resolve,reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(Error('Foto tidak terbaca.'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function prepare() {
+    const current = ++version;
+    area.hidden = true;
+    copy.disabled = preview.disabled = rehearse.disabled = practice.disabled = true;
+    try {
+      const photos = await Promise.all(inputs.map(input => readImage(input.files[0])));
+      if (current !== version) return;
+      for (const [i,url] of photos.entries()) {
+        const img = inputs[i].parentNode.querySelector('img');
+        const portrait = url || originals[i];
+        img.hidden = !portrait;
+        if (portrait) img.src = portrait;
+      }
+      if (photos.some(Boolean) && !photos.every(Boolean)) throw Error('Lengkapi ketiga foto untuk melanjutkan.');
+      html = photos[0] ? base
+        .replace(/const photos = \[.*?\];/, () => 'const photos = ' + JSON.stringify(photos) + ';')
+        .replace('const customFraming = true;', 'const customFraming = false;') : base;
+      statusLine.textContent = photos[0] ? 'Tiga foto pengganti siap. Periksa urutannya dalam simulasi.'
+        : originals[0] ? 'Tiga foto calon sudah terpasang.' : 'Pratinjau memakai ilustrasi sementara.';
+      copy.disabled = preview.disabled = rehearse.disabled = practice.disabled = false;
+    } catch (error) {
+      statusLine.textContent = error.message;
+    }
+  }
+
+  inputs.forEach(input => input.onchange = prepare);
+  prepare();
+  function simulate(source) {
+    const url = URL.createObjectURL(new Blob([source],{type:'text/html'}));
+    window.open(url, '_blank', 'noopener');
+    setTimeout(() => URL.revokeObjectURL(url),60000);
+  };
+  preview.onclick = () => simulate(html);
+  practice.onclick = () => simulate(html.replace('data-page="pilih"','data-page="panitia"')
+    .replace('/* DEMO PANEL */', /* PANEL EXAMPLE */));
+  rehearse.onclick = () => simulate(html.replace('data-page="pilih"','data-page="pengumuman"')
+    .replace('/* SAMPLE */', /* EXAMPLE */));
+  copy.onclick = async () => {
+    const live = html.replace('data-mode="demo"', 'data-mode="live"');
+    const code = server.replace('/* HTML */', () => JSON.stringify(live));
+    try {
+      await navigator.clipboard.writeText(code);
+      statusLine.textContent = 'Kode tersalin. Tempel ke Code.gs pada langkah 2.';
+    } catch {
+      area.value = code;
+      area.hidden = false;
+      area.select();
+      statusLine.textContent = 'Kode sudah dipilih. Tekan Ctrl+C atau Cmd+C untuk menyalin.';
+    }
+  };
+</script>
+</html>

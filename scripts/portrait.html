@@ -1,0 +1,54 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+body {margin:0}
+.photo {position:absolute;background:var(--photo) no-repeat}
+.framed .arch,.mihrab {
+  display:block;position:absolute;left:50%;bottom:0;
+  transform:translateX(-50%);clip-path:url(#mihrab);
+  border-radius:0;outline:0;max-width:none;
+}
+.framed .arch {
+  aspect-ratio:.82;height:96%;
+  background:linear-gradient(110deg,#c38b26 5%,#ffe7a0 28%,#dea334 55%,#fff0b8 75%,#d8961d);
+}
+.mihrab {
+  aspect-ratio:.8;height:93%;
+  background:linear-gradient(#fffaf185,#fff2d688),url("MIHRAB") center/cover;
+}
+.framed .photo {
+  border-radius:0;outline:0;transform:none;bottom:auto;
+  background-size:100% 100%;height:auto;
+}
+.framed .photo-1 {
+  clip-path:url(#cut-1);width:100%;aspect-ratio:680/1470;left:0;top:-11.18%;
+}
+.framed .photo-2 {
+  clip-path:url(#cut-2);width:246.48%;aspect-ratio:525/391;left:-75.59%;top:.75%;
+}
+.framed .photo-3 {
+  clip-path:url(#cut-3);width:117.81%;aspect-ratio:860/1000;left:-26.03%;top:11.51%;
+}
+
+</style>
+<svg width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <clipPath id="mihrab" clipPathUnits="objectBoundingBox">
+        <path d="M0 1V.315 Q.018 .274 .082 .267 C.098 .138 .387 .083 .5 0 C.613 .083 .902 .138 .918 .267 Q.982 .274 1 .315 V1Z"/>
+      </clipPath>
+      <!-- Kontur mengikuti koordinat piksel masing-masing foto panitia. -->
+      <clipPath id="cut-1" clipPathUnits="objectBoundingBox">
+        <path transform="scale(.001470588 .000680272)" d="M0 1470 V1285 Q8 1245 25 1190 L95 1020 Q111 1009 137 987 L210 950 L258 901 Q257 871 288 851 L286 844 Q190 796 177 738 Q152 647 157 589 L136 562 L126 558 L125 545 L146 534 Q135 504 148 474 L185 319 C208 236 236 206 307 206 Q475 205 540 304 L607 424 Q627 449 624 482 L626 522 Q651 520 649 551 Q673 646 614 659 Q609 716 584 758 L609 782 Q634 772 647 790 L669 821 L680 825 V1470Z"/>
+      </clipPath>
+      <clipPath id="cut-2" clipPathUnits="objectBoundingBox">
+        <path transform="scale(.001904762 .002557545)" d="M79 391 Q95 303 120 275 Q132 258 219 233 L225 224 Q209 202 207 183 Q197 167 197 148 L198 127 L211 61 Q215 42 249 34 Q278 31 303 50 Q311 55 314 72 L330 119 L334 139 Q344 139 331 173 L329 184 L326 187 L320 212 L332 232 Q411 250 436 272 Q457 285 482 391Z"/>
+      </clipPath>
+      <clipPath id="cut-3" clipPathUnits="objectBoundingBox">
+        <path transform="scale(.001162791 .001)" d="M0 1000 V824 Q24 777 69 752 Q104 726 123 721 L238 680 L335 638 L383 554 L387 552 L382 521 Q347 510 339 442 Q329 377 342 363 Q341 347 362 288 L361 268 L421 65 C436 12 710 2 754 41 Q762 44 764 76 L784 290 L781 296 L794 349 L796 371 L791 402 Q789 440 780 460 L758 518 Q763 540 730 553 Q705 619 674 665 L696 735 L860 832 V1000Z"/>
+      </clipPath>
+    </defs>
+</svg>
+<div class="framed">
+  <div class="arch"></div>
+  <div class="mihrab"><div class="photo"></div></div>
+</div>

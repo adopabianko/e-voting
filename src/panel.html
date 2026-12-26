@@ -1,0 +1,42 @@
+<main class="committee">
+  <h1>Panel Panitia</h1>
+  <p class="subtitle">Pemilihan Ketua DKM Al Abror · 2027–2031</p>
+  <form id="access" hidden>
+    <label for="accessCode">Kode akses panitia</label>
+    <input id="accessCode" type="password" required autocomplete="off">
+    <button class="primary">Masuk</button>
+  </form>
+  <p id="notice" role="status"></p>
+  <section id="dashboard" hidden aria-label="Status pemilihan">
+    <aside>
+      <div id="roundName"></div>
+      <strong id="count"></strong>
+      <div>Suara masuk</div>
+      <div id="roundStatus"></div>
+    </aside>
+    <div class="summary">
+      <div class="sectionTitle">
+        <h2 id="outcome"></h2>
+        <button id="reload" title="Perbarui data" aria-label="Perbarui data">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
+        </button>
+      </div>
+      <p id="explain"></p>
+      <div id="contenders"></div>
+      <button id="change" class="primary"></button>
+    </div>
+  </section>
+  <div id="panelFooter" hidden>
+    <span id="history"></span>
+    <button id="lockPanel">Kunci panel</button>
+  </div>
+  <small class="version">EMAS-05</small>
+</main>
+<dialog id="approval" aria-labelledby="approvalTitle">
+  <h2 id="approvalTitle"></h2>
+  <p id="details"></p>
+  <div class="actions">
+    <button id="cancelChange">Batal</button>
+    <button class="primary" id="confirmChange">Lanjutkan</button>
+  </div>
+</dialog>

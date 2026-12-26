@@ -1,0 +1,5 @@
+node_modules/
+.sound/
+dist/
+photos/*
+!photos/.gitkeep

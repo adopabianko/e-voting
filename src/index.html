@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pemilihan Ketua DKM Al Abror</title>
+  <style>/* STYLE */</style>
+</head>
+<body data-mode="demo" data-page="pilih">
+  <svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="ballot" viewBox="0 0 24 24">
+      <path d="M5 10H4l-2 5v6h20v-6l-2-5h-1M2 15h20M6 12h12M7 12V3h10v9M10 7.5l1.4 1.4L14 6"/>
+    </symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2c3 2 5.5 2.9 8 3.5V11c0 5-3.8 8.6-8 11-4.2-2.4-8-6-8-11V5.5C6.5 4.9 9 4 12 2Z"/><path d="m8.5 11.5 2.5 2.6 4.7-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </svg>
+  <header>
+    <div class="bar">
+      <div class="brand">
+        <svg viewBox="0 0 60 56" fill="none" aria-hidden="true">
+          <path fill="currentColor" d="M32 1a4.4 4.4 0 1 0 3.1 5.8A5.4 5.4 0 1 1 32 1Z"/>
+          <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 33c-5-10 7-13 14-21 7 8 19 11 14 21M14 33h32M17 37v10m26-10v10M23 47v-3q0-5 7-8 7 3 7 8v3M3 50q14-2 27 4 13-6 27-4"/>
+            <path d="M5 45V25h5v20M50 45V25h5v20M3 25h9l-4.5-8Zm45 0h9l-4.5-8Z"/>
+          </g>
+        </svg>
+        Masjid Al Abror
+      </div>
+      <nav aria-label="Bantuan dan tampilan">
+        <button id="help"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.8 2.4C12.4 12.4 12 12.5 12 14m0 3h.01"/></svg>Cara Memilih</button>
+        <button id="screen" aria-label="Layar penuh" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <template id="pilih">
+  <main>
+    <h1 tabindex="-1">Pemilihan Ketua DKM Al Abror</h1>
+    <p class="term">Periode 2027 – 2031</p>
+    <p class="instruction" id="ballotInfo" role="status">Ketuk salah satu calon untuk memberikan suara Anda.</p>
+    <div id="choices" role="group" aria-label="Calon ketua"></div>
+    <footer>
+      <svg aria-hidden="true"><use href="#shield"/></svg>Identitas pemilih tidak dicatat
+      <span id="demo">Mode simulasi</span>
+    </footer>
+  </main>
+  <template id="card">
+    <button class="card">
+      <span class="portrait">
+        <span class="arch"></span>
+        <span class="person"></span>
+        <span class="number"></span>
+      </span>
+      <span class="name"></span>
+      <span class="action"><svg aria-hidden="true"><use href="#ballot"/></svg>Pilih</span>
+    </button>
+  </template>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <button class="close" aria-label="Tutup panduan"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <h2 id="guide-title">Cara memilih</h2>
+    <ol>
+      <li>Ketuk foto atau tombol <b>Pilih</b> pada satu calon.</li>
+      <li>Periksa nama calon. Ketuk <b>Kembali</b> jika ingin mengganti pilihan.</li>
+      <li>Ketuk <b>Kirim suara</b> satu kali. Tunggu sampai muncul ucapan terima kasih.</li>
+    </ol>
+    <p class="simulation" hidden>Ini simulasi. Suara tidak disimpan.</p>
+    <button class="primary close">Saya mengerti</button>
+    <small class="version">Versi EMAS-05</small>
+  </dialog>
+  <dialog id="review" aria-labelledby="review-title">
+    <h2 id="review-title">Konfirmasi pilihan</h2>
+    <div id="summary"></div>
+    <p id="message">Pilihan tidak dapat diubah setelah dikirim.</p>
+    <p class="simulation" hidden>Ini simulasi. Suara tidak disimpan.</p>
+    <p id="error" role="alert" hidden></p>
+    <div class="actions">
+      <button id="back">Kembali</button>
+      <button class="primary" id="send">Kirim suara</button>
+    </div>
+  </dialog>
+  <dialog id="done" aria-labelledby="thanks">
+    <div class="success"><svg aria-hidden="true"><use href="#check"/></svg></div>
+    <h2 id="thanks">Terima kasih!</h2>
+    <p id="receipt" role="status"></p>
+    <button class="primary close">Pemilih berikutnya</button>
+  </dialog>
+  </template>
+  <template id="pengumuman">/* STAGE */</template>
+  <template id="panitia">/* PANEL */</template>
+  <script>
+    /* COMMON */
+    const view = document.body.dataset.page;
+    document.body.append(byId(view).content);
+    if (view === 'panitia') {
+      /* ADMIN */
+    } else if (view === 'pengumuman') {
+      /* SHOW */
+    } else {
+      /* APP */
+    }
+  </script>
+</body>
+</html>

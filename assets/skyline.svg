@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 270">
+ <defs>
+  <g id="dome">
+   <path d="M0 0c-3 17-55 26-55 62q0 14 9 23h92q9-9 9-23C55 26 3 17 0 0M-47 87h94v10h-94zM-54 99H54V240H-54Z"/>
+   <path d="M0 3v-16" stroke="currentColor" stroke-width="1.2"/><circle cy="-7" r="2.5"/>
+   <path d="M2-23a5.5 5.5 0 1 0 4 8 5 5 0 0 1-4-8"/>
+  </g>
+  <g id="tower">
+   <path d="M0-12 2 0Q13 10 8 16H-8Q-13 10-2 0ZM-8 18H8V43L13 44 9 53 10 95 16 96 11 107 14 260H-14L-11 107-16 96-10 95-9 53-13 44-8 43Z"/>
+   <path fill="#fafaf4" d="M-2 40V27Q0 20 2 27V40ZM-2 88V67Q0 60 2 67V88Z"/>
+  </g>
+  <path id="houses" d="M0 252v-32h19v-11h40v22h16v-12h42v24h22v-30h36v18h20v-15h54v22h32v-9h39v15h26v-20h23v18h51v-9h36v17h24v-8h40v19h80v14H0Z"/>
+ </defs>
+ <g fill="#e5ede3" color="#e5ede3">
+  <use href="#tower" transform="translate(23 101) scale(.8)"/>
+  <use href="#dome" transform="translate(200 142) scale(.79)"/>
+  <use href="#tower" transform="translate(263 124) scale(.64)"/>
+  <use href="#dome" transform="translate(332 176) scale(.56)"/>
+  <use href="#dome" transform="translate(438 200) scale(.41)"/>
+  <use href="#tower" transform="translate(400 165) scale(.43)"/>
+  <use href="#houses" transform="translate(0 -8)"/>
+ </g>
+ <g fill="#d4e3d9" color="#d4e3d9">
+  <use href="#tower" transform="translate(145 41)"/>
+  <use href="#dome" transform="translate(26 87) scale(1.24)"/>
+  <use href="#dome" transform="translate(109 165) scale(.67)"/>
+  <use href="#dome" transform="translate(199 197) scale(.44)"/>
+  <use href="#houses"/>
+ </g>
+</svg>

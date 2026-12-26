@@ -1,0 +1,52 @@
+.committee {width:min(890px,92vw);margin:auto;padding:4svh 0}
+.committee h1 {font-size:clamp(32px,5vw,50px)}
+.committee .subtitle {color:var(--muted);margin:7px 0 clamp(16px,4svh,40px)}
+#access,#dashboard {
+  background:white;border-radius:var(--round);box-shadow:var(--shade);
+  border:1px solid var(--line);text-align:left;overflow:hidden
+}
+#access {width:min(420px,100%);display:grid;gap:15px;padding:30px;font-weight:700}
+#access input {width:100%;border:1px solid var(--muted);font:inherit;border-radius:10px;padding:12px}
+#notice:not(:empty) {margin:12px 0;color:var(--error);max-width:40em}
+#dashboard {width:100%;display:grid;grid-template-columns:31% 1fr}
+#dashboard aside {
+  background:linear-gradient(#043c34ed,#075344f5),var(--tile) center/98px,var(--deep);
+  color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:32px 12px;text-align:center;font-weight:600
+}
+#roundName {color:#ffe2a4;letter-spacing:.14em;text-transform:uppercase;font-size:15px;font-weight:800}
+#count {font:700 clamp(64px,9vw,96px)/1 Lora,serif;margin:25px 0 8px}
+#roundStatus {margin-top:28px;padding:7px 16px;border-radius:99px;background:#ffffff17;font-size:14px}
+#roundStatus::before {content:'';display:inline-block;width:9px;height:9px;background:#ffd282;border-radius:50%;margin-right:8px}
+#roundStatus.open::before {background:#83efb8}
+.summary {padding:clamp(18px,3.3vw,36px)}
+.sectionTitle,#panelFooter,.contender {display:flex;align-items:center;justify-content:space-between;gap:12px}
+#reload {display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:#eff5ef;color:var(--action)}
+#explain {color:var(--muted);font-size:15px;margin:5px 0 20px}
+.contender {padding:12px 0;border-top:1px solid var(--line)}
+.contender .portrait {height:72px;width:60px;flex:none;border-radius:8px}
+.contender .portrait::before {display:none}
+.contender strong {flex:1;font-size:clamp(16px,2vw,20px)}
+.contender small {display:block;color:var(--bronze);font-size:12px;letter-spacing:.06em;margin-bottom:3px}
+.contender b {color:var(--action);font-size:clamp(15px,1.9vw,19px)}
+#change {width:100%;margin-top:13px}
+#change:disabled {cursor:default;background:var(--muted)}
+#panelFooter {width:100%;color:var(--muted);font-size:14px;text-align:left;margin-top:8px}
+#lockPanel,.contender button {color:var(--action);min-height:44px;flex:none;text-decoration:underline;text-underline-offset:4px}
+#panelDemo {color:#ffe2a4;font-weight:800;letter-spacing:.06em;font-size:14px}
+#approval #confirmChange {margin:0}
+#approval #cancelChange {border:1px solid var(--action);border-radius:var(--small)}
+@media(max-width:680px){
+  .committee {padding:22px 0}
+  .committee .subtitle {font-size:14px}
+  #dashboard {grid-template-columns:1fr}
+  #dashboard aside {display:grid;grid-template-columns:1fr 1fr;padding:16px;gap:5px;font-size:14px}
+  #roundName {font-size:13px}
+  #roundStatus {margin:0;padding:5px}
+  #count {grid-area:1/2;margin:0;font-size:38px}
+  #panelDemo {font-size:10px;letter-spacing:0;max-width:88px}
+  .contender {gap:8px}
+  .contender .portrait {height:58px;width:46px}
+  .contender button {font-size:13px}
+  #history {max-width:62%}
+}

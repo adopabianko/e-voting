@@ -1,0 +1,17 @@
+{
+  "name": "pemilihan-dkm-al-abror",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/preview.js",
+    "start": "node scripts/preview.js",
+    "build": "node scripts/build.js",
+    "test": "npm run build && node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "@fontsource-variable/lora": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "playwright-core": "^1.66.1"
+  }
+}
